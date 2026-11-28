@@ -1,0 +1,240 @@
+{
+  "rows": 213156,
+  "target_model_count": 25,
+  "pool_size": 256,
+  "batch_sizes": [
+    8,
+    16,
+    32
+  ],
+  "primary_batch_size": 32,
+  "seeds": [
+    11,
+    29,
+    47,
+    71,
+    97
+  ],
+  "useful_response_tokens": 38267386,
+  "output_cap": 8192,
+  "raw_rows_over_8192": 46,
+  "raw_token_share_from_rows_over_8192": 0.08403532695242365,
+  "scenario_note": "Post-audit sensitivity scenario: simulate an output cap, retaining every row. Does not modify source labels or model scores.",
+  "length_distribution": {
+    "min": 1,
+    "median": 132.0,
+    "p99": 671.0,
+    "p999": 1109.9150000000081,
+    "max": 8192
+  },
+  "method": "Shuffle queues separately per target model; sort only within identical 256-request pools. Score is P(medium)+2*P(long). Allocate each static batch len(batch)*max(actual response length) token slots.",
+  "limitations": [
+    "A synthetic output-padding proxy, not measured throughput, wall-clock time, memory use or GPU cost.",
+    "No continuous batching, arrival-time constraints, waiting latency, predictor runtime, or conversation dependencies are modeled.",
+    "Response lengths use the project tokenizer; different target LLM tokenizers can change the cost relationship.",
+    "Primary analysis retains all raw lengths. Explicitly named output-cap scenarios are hypothetical sensitivity checks, not repaired data.",
+    "Oracle uses unavailable actual response lengths only as a within-pool reference.",
+    "Five seeds measure sensitivity to synthetic queue order, not a confidence interval for deployment benefit.",
+    "Classifiers and settings were fixed before this simulation; this does not justify tuning against the previously opened test set."
+  ],
+  "summary": [
+    {
+      "batch_size": 8,
+      "method": "FIFO",
+      "mean_allocated_token_slots": 92828063.6,
+      "mean_wasted_slots": 54560677.6,
+      "mean_waste_fraction": 0.5877604643033284,
+      "mean_saved_slots_vs_fifo": 0.0,
+      "min_saved_slots_vs_fifo": 0.0,
+      "max_saved_slots_vs_fifo": 0.0,
+      "mean_reduced_waste_vs_fifo": 0.0
+    },
+    {
+      "batch_size": 8,
+      "method": "Input length",
+      "mean_allocated_token_slots": 88731310.8,
+      "mean_wasted_slots": 50463924.8,
+      "mean_waste_fraction": 0.5687271956353454,
+      "mean_saved_slots_vs_fifo": 0.044132488250103005,
+      "min_saved_slots_vs_fifo": 0.04320255328071465,
+      "max_saved_slots_vs_fifo": 0.04504402527661899,
+      "mean_reduced_waste_vs_fifo": 0.07508560241018916
+    },
+    {
+      "batch_size": 8,
+      "method": "Model B",
+      "mean_allocated_token_slots": 72924795.6,
+      "mean_wasted_slots": 34657409.6,
+      "mean_waste_fraction": 0.4752476923551866,
+      "mean_saved_slots_vs_fifo": 0.21440980983903818,
+      "min_saved_slots_vs_fifo": 0.21315120512638475,
+      "max_saved_slots_vs_fifo": 0.21618398534177508,
+      "mean_reduced_waste_vs_fifo": 0.3647909312751672
+    },
+    {
+      "batch_size": 8,
+      "method": "Model C",
+      "mean_allocated_token_slots": 71650425.0,
+      "mean_wasted_slots": 33383039.0,
+      "mean_waste_fraction": 0.4659137669173866,
+      "mean_saved_slots_vs_fifo": 0.2281373367949108,
+      "min_saved_slots_vs_fifo": 0.22610420109788798,
+      "max_saved_slots_vs_fifo": 0.23019403514218972,
+      "mean_reduced_waste_vs_fifo": 0.3881456730895253
+    },
+    {
+      "batch_size": 8,
+      "method": "B+C blend",
+      "mean_allocated_token_slots": 70560840.6,
+      "mean_wasted_slots": 32293454.6,
+      "mean_waste_fraction": 0.45766721850426634,
+      "mean_saved_slots_vs_fifo": 0.2398759275287615,
+      "min_saved_slots_vs_fifo": 0.23851106508982434,
+      "max_saved_slots_vs_fifo": 0.24151650664672009,
+      "mean_reduced_waste_vs_fifo": 0.4081185102010668
+    },
+    {
+      "batch_size": 8,
+      "method": "Oracle length",
+      "mean_allocated_token_slots": 44177820.4,
+      "mean_wasted_slots": 5910434.4,
+      "mean_waste_fraction": 0.1337844408728869,
+      "mean_saved_slots_vs_fifo": 0.5240898715933237,
+      "min_saved_slots_vs_fifo": 0.523078947888328,
+      "max_saved_slots_vs_fifo": 0.5254333317758838,
+      "mean_reduced_waste_vs_fifo": 0.891672745676184
+    },
+    {
+      "batch_size": 16,
+      "method": "FIFO",
+      "mean_allocated_token_slots": 113095775.0,
+      "mean_wasted_slots": 74828389.0,
+      "mean_waste_fraction": 0.6616361095474763,
+      "mean_saved_slots_vs_fifo": 0.0,
+      "min_saved_slots_vs_fifo": 0.0,
+      "max_saved_slots_vs_fifo": 0.0,
+      "mean_reduced_waste_vs_fifo": 0.0
+    },
+    {
+      "batch_size": 16,
+      "method": "Input length",
+      "mean_allocated_token_slots": 106721618.0,
+      "mean_wasted_slots": 68454232.0,
+      "mean_waste_fraction": 0.6414271517721204,
+      "mean_saved_slots_vs_fifo": 0.05635780277457594,
+      "min_saved_slots_vs_fifo": 0.053173604973489885,
+      "max_saved_slots_vs_fifo": 0.05890690573323254,
+      "mean_reduced_waste_vs_fifo": 0.08517729865878862
+    },
+    {
+      "batch_size": 16,
+      "method": "Model B",
+      "mean_allocated_token_slots": 87422433.2,
+      "mean_wasted_slots": 49155047.2,
+      "mean_waste_fraction": 0.5622684500488809,
+      "mean_saved_slots_vs_fifo": 0.22700348055340794,
+      "min_saved_slots_vs_fifo": 0.22467784986804795,
+      "max_saved_slots_vs_fifo": 0.22907287315526326,
+      "mean_reduced_waste_vs_fifo": 0.34309306607574164
+    },
+    {
+      "batch_size": 16,
+      "method": "Model C",
+      "mean_allocated_token_slots": 86458064.8,
+      "mean_wasted_slots": 48190678.8,
+      "mean_waste_fraction": 0.5573868138777481,
+      "mean_saved_slots_vs_fifo": 0.2355301167609655,
+      "min_saved_slots_vs_fifo": 0.23260539102052102,
+      "max_saved_slots_vs_fifo": 0.23692987855752834,
+      "mean_reduced_waste_vs_fifo": 0.35597998992500596
+    },
+    {
+      "batch_size": 16,
+      "method": "B+C blend",
+      "mean_allocated_token_slots": 84253720.4,
+      "mean_wasted_slots": 45986334.4,
+      "mean_waste_fraction": 0.5458044682493586,
+      "mean_saved_slots_vs_fifo": 0.25502299390279337,
+      "min_saved_slots_vs_fifo": 0.25325171622224973,
+      "max_saved_slots_vs_fifo": 0.25756936822576393,
+      "mean_reduced_waste_vs_fifo": 0.38544313324629675
+    },
+    {
+      "batch_size": 16,
+      "method": "Oracle length",
+      "mean_allocated_token_slots": 51461951.6,
+      "mean_wasted_slots": 13194565.6,
+      "mean_waste_fraction": 0.25638643473375594,
+      "mean_saved_slots_vs_fifo": 0.5449705918730332,
+      "min_saved_slots_vs_fifo": 0.5434650467753521,
+      "max_saved_slots_vs_fifo": 0.5467872538088367,
+      "mean_reduced_waste_vs_fifo": 0.8236722929591975
+    },
+    {
+      "batch_size": 32,
+      "method": "FIFO",
+      "mean_allocated_token_slots": 138144362.2,
+      "mean_wasted_slots": 99876976.2,
+      "mean_waste_fraction": 0.7229890459322623,
+      "mean_saved_slots_vs_fifo": 0.0,
+      "min_saved_slots_vs_fifo": 0.0,
+      "max_saved_slots_vs_fifo": 0.0,
+      "mean_reduced_waste_vs_fifo": 0.0
+    },
+    {
+      "batch_size": 32,
+      "method": "Input length",
+      "mean_allocated_token_slots": 128421155.6,
+      "mean_wasted_slots": 90153769.6,
+      "mean_waste_fraction": 0.7020151656659308,
+      "mean_saved_slots_vs_fifo": 0.07038261089905817,
+      "min_saved_slots_vs_fifo": 0.0680704540541539,
+      "max_saved_slots_vs_fifo": 0.0729915826942017,
+      "mean_reduced_waste_vs_fifo": 0.0973485850568391
+    },
+    {
+      "batch_size": 32,
+      "method": "Model B",
+      "mean_allocated_token_slots": 107406572.0,
+      "mean_wasted_slots": 69139186.0,
+      "mean_waste_fraction": 0.64371127799754,
+      "mean_saved_slots_vs_fifo": 0.2225041035996628,
+      "min_saved_slots_vs_fifo": 0.2203689749774166,
+      "max_saved_slots_vs_fifo": 0.2258708944557839,
+      "mean_reduced_waste_vs_fifo": 0.3077555860622391
+    },
+    {
+      "batch_size": 32,
+      "method": "Model C",
+      "mean_allocated_token_slots": 107060052.6,
+      "mean_wasted_slots": 68792666.6,
+      "mean_waste_fraction": 0.6425592842456976,
+      "mean_saved_slots_vs_fifo": 0.22501157382494563,
+      "min_saved_slots_vs_fifo": 0.2228630652004906,
+      "max_saved_slots_vs_fifo": 0.22808429113904605,
+      "mean_reduced_waste_vs_fifo": 0.31122330216276445
+    },
+    {
+      "batch_size": 32,
+      "method": "B+C blend",
+      "mean_allocated_token_slots": 103690015.0,
+      "mean_wasted_slots": 65422629.0,
+      "mean_waste_fraction": 0.6309398457955937,
+      "mean_saved_slots_vs_fifo": 0.2494087185177983,
+      "min_saved_slots_vs_fifo": 0.2468938682202143,
+      "max_saved_slots_vs_fifo": 0.2528953048606899,
+      "mean_reduced_waste_vs_fifo": 0.34496926407099576
+    },
+    {
+      "batch_size": 32,
+      "method": "Oracle length",
+      "mean_allocated_token_slots": 66655090.8,
+      "mean_wasted_slots": 28387704.8,
+      "mean_waste_fraction": 0.4258774963244842,
+      "mean_saved_slots_vs_fifo": 0.5174976974383212,
+      "min_saved_slots_vs_fifo": 0.5154350299413508,
+      "max_saved_slots_vs_fifo": 0.5206743429050145,
+      "mean_reduced_waste_vs_fifo": 0.7157760651616037
+    }
+  ]
+}

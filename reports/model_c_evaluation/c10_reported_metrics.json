@@ -1,0 +1,13 @@
+{
+  "provenance": "User-pasted C10_INPUT_REPAIR_COMPLETE on 2026-11-28; full prediction NPZ not yet downloaded or independently recomputed.",
+  "rows": 208508,
+  "changed_inputs": 40658,
+  "accuracy": 0.8458764172118096,
+  "macro_f1": 0.5649523124355565,
+  "precision": [0.8906592856904658, 0.7314147041733602, 0.559322033898305],
+  "recall": [0.8986305978937451, 0.7248124375497486, 0.038551401869158876],
+  "class_f1": [0.8946271856367656, 0.7280986041289204, 0.07213114754098361],
+  "class_support": [148605, 59047, 856],
+  "confusion_matrix": [[133541, 15059, 5], [16228, 42798, 21], [166, 657, 33]],
+  "scope": "Same Model C epoch-2 weights; repaired prefix budgeting; development validation only; no retraining or test evaluation."
+}

@@ -1,0 +1,37 @@
+{
+  "model_name": "Model D: class-weighted DistilBERT",
+  "provenance": "Initially user-pasted C09_EPOCH_COMPLETE on 2026-11-28; subsequently verified from model D/validation_epoch_3.npz and metrics.json. best.pt identifies epoch 3 with macro F1 0.5836979186185065; last.pt identifies epoch 4 next_offset 0.",
+  "epoch": 3,
+  "starting_checkpoint": "Model C epoch 2",
+  "train_rows": 1059139,
+  "validation_rows": 208508,
+  "experiment": {
+    "name": "C09_moderate_classweights",
+    "weights": [1.0, 1.6455057859420776, 3.0],
+    "lr": 0.00002,
+    "batch_size": 16,
+    "accumulation": 4,
+    "extra_epochs": 1,
+    "oversampling": false,
+    "focal_loss": false
+  },
+  "model": {
+    "accuracy": 0.8391620465401807,
+    "balanced_accuracy": 0.5715047856347847,
+    "macro_f1": 0.5836979186185065,
+    "weighted_f1": 0.8397758125952034,
+    "macro_precision": 0.6699722502768227,
+    "macro_recall": 0.5715047856347847,
+    "class_f1": [0.8881131528211428, 0.7283464566929134, 0.13463414634146342],
+    "class_support": [148605, 59047, 856],
+    "precision": [0.9008861197646244, 0.7007466073972045, 0.40828402366863903],
+    "recall": [0.8756973183944012, 0.758209561874439, 0.08060747663551401],
+    "confusion_matrix": [[130133, 18458, 14], [14191, 44770, 86], [126, 661, 69]]
+  },
+  "train_loss_10k_probe": 0.23316870840787887,
+  "validation_loss_10k_probe": 0.36880096793174744,
+  "validation_log_loss_full": 0.37495115399360657,
+  "class_average_precision": [0.9611069364426236, 0.7877403632731809, 0.17492577915969026],
+  "learning_rate": 0.00002,
+  "test_evaluated": false
+}

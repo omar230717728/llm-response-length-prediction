@@ -1,0 +1,40 @@
+{
+  "validation_confidence_summary": [
+    {
+      "coverage": 1,
+      "rows": 208508,
+      "accuracy": 0.8460778483319585,
+      "macro_f1": 0.6618086696075857,
+      "long_support": 856
+    },
+    {
+      "coverage": 0.9,
+      "rows": 187657,
+      "accuracy": 0.8789919907064485,
+      "macro_f1": 0.59029126894071,
+      "long_support": 543
+    },
+    {
+      "coverage": 0.8,
+      "rows": 166806,
+      "accuracy": 0.9077850916633694,
+      "macro_f1": 0.6059302110243318,
+      "long_support": 460
+    },
+    {
+      "coverage": 0.7,
+      "rows": 145956,
+      "accuracy": 0.9323015155252268,
+      "macro_f1": 0.6256277415492248,
+      "long_support": 345
+    },
+    {
+      "coverage": 0.5,
+      "rows": 104254,
+      "accuracy": 0.9689891994551768,
+      "macro_f1": 0.6706199066800185,
+      "long_support": 114
+    }
+  ],
+  "limitation": "Confidence ranking is descriptive on the repeatedly used validation set; no calibrated guarantee or independent test coverage."
+}

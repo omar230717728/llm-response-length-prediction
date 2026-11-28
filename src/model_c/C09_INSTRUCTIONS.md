@@ -1,0 +1,15 @@
+# CELL C09 — Model D: moderate class weights
+
+Model D changes the loss weighting while preserving Model C's epoch-2 starting state, AdamW state, learning rate 2e-5, effective batch size 64, original training rows and the epoch-3 row order. It allows one full additional epoch. No oversampling or focal loss is combined with this trial. The user reported completion on 2026-11-28: validation macro F1 0.58370, long F1 0.13463, accuracy 0.83916. See `reports/model_d_evaluation/README.md` for comparison and limitations. The instructions below document reproduction and recovery; do not rerun a completed cell just to obtain the same result.
+
+Class weights are computed only from training counts as `min(sqrt(max_class_count / class_count), 3)`. This limits the rare class to at most three times the short-class weight. Performance is not guaranteed: increased recall can reduce precision.
+
+In Kaggle, retain `examples.parquet` under `/kaggle/input/datasets/omarbdjh/filess`. Attach the original local **`epoch2/last.pt`**, which has `epoch=3, next_offset=0`. Do not substitute the checkpoint after C07 epoch 3, whose next epoch is 4. The original checkpoints remain unchanged.
+
+Paste `kaggle_moderate_classweights.py` into one new GPU code cell and run it. Look for `C09_CONFIG` and `C09_RESUMING epoch 3 next_row 0`. Outputs go to `/kaggle/working/model_c_classweights` and checkpoints are written every 1,000 batches. The first two actual epoch summaries are embedded as fallback so an absent Input metrics file cannot again produce single-point epoch plots. Recorded training/probe losses remain ordinary cross-entropy for a consistent plot scale; the optimization objective is weighted cross-entropy.
+
+After completion, save `metrics.json`, `validation_epoch_3.npz`, `experiment.json`, `last.pt`, `batch_loss.jsonl` and the PNG figures. A new `best.pt` is written only if this run improves validation macro F1 over the original epoch-2 baseline; save it when present. The original epoch-2 `best.pt` remains the fallback. Compare validation macro F1 and long precision/recall with epoch 2, then check the candidate in the fixed B+C blend on validation. Do not tune or repeatedly re-evaluate the previously opened test set. The current B+C blend remains the selected model until an alternative has adequate validation evidence.
+
+If a C09 session is interrupted, download its `last.pt` and `batch_loss.jsonl` and attach them together as Input in the next session. The cell recognizes its own checkpoint metadata and resumes the most advanced matching state. C09 resume checkpoints include completed epoch metrics and PyTorch random state. Previously logged batch curves require the companion batch log; missing historical losses are not reconstructed.
+
+Kaggle GPU completion and downloaded predictions/checkpoints were verified on 2026-11-28. The fixed B+D blend did not consistently improve on B+C: full-validation macro F1 66.02% versus 66.18%, with a small reversal on the earlier comparison half. Keep B+C selected; the detailed result is in `reports/model_d_evaluation/README.md`.

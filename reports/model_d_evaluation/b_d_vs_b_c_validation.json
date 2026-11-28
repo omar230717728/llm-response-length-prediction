@@ -1,0 +1,268 @@
+{
+  "rule": "For each blend use 0.5*B + 0.5*C_or_D; long threshold 0.275, otherwise choose short/medium argmax.",
+  "parameters_changed_for_comparison": false,
+  "D_standalone_verified": {
+    "rows": 208508,
+    "accuracy": 0.8391620465401807,
+    "macro_f1": 0.5836979186185065,
+    "balanced_accuracy": 0.5715047856347847,
+    "class_f1": [
+      0.8881131528211428,
+      0.7283464566929134,
+      0.13463414634146342
+    ],
+    "precision": [
+      0.9008861197646244,
+      0.7007466073972045,
+      0.40828402366863903
+    ],
+    "recall": [
+      0.8756973183944012,
+      0.758209561874439,
+      0.08060747663551401
+    ],
+    "class_support": [
+      148605,
+      59047,
+      856
+    ],
+    "confusion_matrix": [
+      [
+        130133,
+        18458,
+        14
+      ],
+      [
+        14191,
+        44770,
+        86
+      ],
+      [
+        126,
+        661,
+        69
+      ]
+    ]
+  },
+  "comparisons": {
+    "full_validation": {
+      "B+C": {
+        "rows": 208508,
+        "accuracy": 0.8460778483319585,
+        "macro_f1": 0.6618086696075857,
+        "balanced_accuracy": 0.6376669484149985,
+        "class_f1": [
+          0.895947113148628,
+          0.7209838183182921,
+          0.36849507735583686
+        ],
+        "precision": [
+          0.8847488764229242,
+          0.7438363318745835,
+          0.4628975265017668
+        ],
+        "recall": [
+          0.9074324551663807,
+          0.6994936237234746,
+          0.3060747663551402
+        ],
+        "class_support": [
+          148605,
+          59047,
+          856
+        ],
+        "confusion_matrix": [
+          [
+            134849,
+            13735,
+            21
+          ],
+          [
+            17461,
+            41303,
+            283
+          ],
+          [
+            105,
+            489,
+            262
+          ]
+        ]
+      },
+      "B+D": {
+        "rows": 208508,
+        "accuracy": 0.8446246666794559,
+        "macro_f1": 0.6602170969841255,
+        "balanced_accuracy": 0.6463329838340944,
+        "class_f1": [
+          0.8939063303822707,
+          0.7267184880353604,
+          0.3600264725347452
+        ],
+        "precision": [
+          0.8933146059864787,
+          0.7266938747862017,
+          0.4152671755725191
+        ],
+        "recall": [
+          0.8944988392046028,
+          0.7267431029518858,
+          0.3177570093457944
+        ],
+        "class_support": [
+          148605,
+          59047,
+          856
+        ],
+        "confusion_matrix": [
+          [
+            132927,
+            15645,
+            33
+          ],
+          [
+            15785,
+            42912,
+            350
+          ],
+          [
+            90,
+            494,
+            272
+          ]
+        ]
+      },
+      "delta_percentage_points": {
+        "accuracy": -0.1453181652502633,
+        "macro_f1": -0.15915726234602134,
+        "class_f1": [
+          -0.20407827663572187,
+          0.5734669717068375,
+          -0.8468604821091685
+        ]
+      },
+      "changed_predictions": 8600,
+      "errors_corrected": 4128,
+      "correct_predictions_lost": 4431
+    },
+    "same_comparison_half": {
+      "B+C": {
+        "rows": 104254,
+        "accuracy": 0.8454831469296142,
+        "macro_f1": 0.6602662548857537,
+        "balanced_accuracy": 0.6313191746042712,
+        "class_f1": [
+          0.8954138925434225,
+          0.7201674808094906,
+          0.3652173913043478
+        ],
+        "precision": [
+          0.8837749213011542,
+          0.7434890673967076,
+          0.4980237154150198
+        ],
+        "recall": [
+          0.9073635163888066,
+          0.6982644879732062,
+          0.28832951945080093
+        ],
+        "class_support": [
+          74258,
+          29559,
+          437
+        ],
+        "confusion_matrix": [
+          [
+            67379,
+            6872,
+            7
+          ],
+          [
+            8799,
+            20640,
+            120
+          ],
+          [
+            62,
+            249,
+            126
+          ]
+        ]
+      },
+      "B+D": {
+        "rows": 104254,
+        "accuracy": 0.844360887831642,
+        "macro_f1": 0.66093209576181,
+        "balanced_accuracy": 0.6430286251277983,
+        "class_f1": [
+          0.8936582217201872,
+          0.7262348397587912,
+          0.3629032258064516
+        ],
+        "precision": [
+          0.892386195783537,
+          0.727244970655087,
+          0.43973941368078173
+        ],
+        "recall": [
+          0.894933879178001,
+          0.7252275110795359,
+          0.30892448512585813
+        ],
+        "class_support": [
+          74258,
+          29559,
+          437
+        ],
+        "confusion_matrix": [
+          [
+            66456,
+            7792,
+            10
+          ],
+          [
+            7960,
+            21437,
+            162
+          ],
+          [
+            54,
+            248,
+            135
+          ]
+        ]
+      },
+      "delta_percentage_points": {
+        "accuracy": -0.11222590979722558,
+        "macro_f1": 0.06658408760562562,
+        "class_f1": [
+          -0.17556708232353557,
+          0.6067358949300661,
+          -0.23141654978962034
+        ]
+      },
+      "changed_predictions": 4314,
+      "errors_corrected": 2088,
+      "correct_predictions_lost": 2205
+    }
+  },
+  "sources": {
+    "B_tree": {
+      "path": "model_b_checkpoint\\resumed_20261125\\model_b_history\\validation_predictions.npz",
+      "sha256": "786f87fe58585b9df271bcc4b169e310e3681ae7b3cde60567624220bb228eee"
+    },
+    "B_neural": {
+      "path": "model_b_checkpoint\\resumed_20261125\\model_b_neural_history\\validation_predictions.npz",
+      "sha256": "f4989176449b8bdebc2c2093f3de9be2c0afc51335b622f2ca00bfe70065e133"
+    },
+    "C_epoch2": {
+      "path": "epoch2\\validation_epoch_2.npz",
+      "sha256": "dc2c2c85d852472a13eaf9049047d117b36ad2af85985d96a937bd1c95f2749c"
+    },
+    "D": {
+      "path": "model D\\validation_epoch_3.npz",
+      "sha256": "f92b25e6917943cf98d461632078efa915ff16cfaea4f200e8d7cd9521d7eb62"
+    }
+  },
+  "limitations": "Repeated development validation; even the comparison half was used during component training/selection. No test data accessed. This fixed-rule comparison does not establish the best achievable separately calibrated B+D configuration or statistical significance."
+}

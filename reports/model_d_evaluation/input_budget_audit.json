@@ -1,0 +1,59 @@
+{
+  "inspected_training_rows": 1024,
+  "skipped_texts_over_50000_chars": 0,
+  "truncated": 186,
+  "prefix_partly_removed": 34,
+  "prefix_fully_removed": 152,
+  "long_prompt_head_tail_branch": 23,
+  "class_counts": [
+    711,
+    309,
+    4
+  ],
+  "repaired_rows_checked": 1024,
+  "repaired_rows_changed": 186,
+  "examples_with_prefix_loss": [
+    {
+      "sample_id": "200748d9d3cd:1e230e55efea4edab95db9cb87f6a9cb:5",
+      "model_id": "vicuna-13b",
+      "full_content_tokens": 533,
+      "removed_left_tokens": 23,
+      "prefix_tokens": 8,
+      "prefix_fully_removed": true
+    },
+    {
+      "sample_id": "200748d9d3cd:1e230e55efea4edab95db9cb87f6a9cb:7",
+      "model_id": "vicuna-13b",
+      "full_content_tokens": 528,
+      "removed_left_tokens": 18,
+      "prefix_tokens": 8,
+      "prefix_fully_removed": true
+    },
+    {
+      "sample_id": "200748d9d3cd:c4dd5dbd4cdf4b0ab138c0af3be8066a:5",
+      "model_id": "koala-13b",
+      "full_content_tokens": 540,
+      "removed_left_tokens": 30,
+      "prefix_tokens": 8,
+      "prefix_fully_removed": true
+    },
+    {
+      "sample_id": "200748d9d3cd:c4dd5dbd4cdf4b0ab138c0af3be8066a:7",
+      "model_id": "koala-13b",
+      "full_content_tokens": 530,
+      "removed_left_tokens": 20,
+      "prefix_tokens": 8,
+      "prefix_fully_removed": true
+    },
+    {
+      "sample_id": "200748d9d3cd:c4dd5dbd4cdf4b0ab138c0af3be8066a:9",
+      "model_id": "koala-13b",
+      "full_content_tokens": 531,
+      "removed_left_tokens": 21,
+      "prefix_tokens": 8,
+      "prefix_fully_removed": true
+    }
+  ],
+  "sample_definition": "First 1,024 training rows in stored order, skipping texts above 50,000 characters for bounded diagnostic runtime; not a representative population estimate.",
+  "conclusion_limit": "Identifies lost model-identity input in the existing C/D formatting. Does not establish its causal accuracy cost or guarantee improvement after repair."
+}

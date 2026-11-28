@@ -1,0 +1,12 @@
+{
+  "checkpoint_epoch": 2,
+  "examples_checked": 3,
+  "token_lengths": [
+    16,
+    512,
+    499
+  ],
+  "finite_logits": true,
+  "device": "cpu",
+  "note": "Small inference smoke check; not validation accuracy."
+}

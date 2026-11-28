@@ -1,0 +1,25 @@
+__pycache__/
+*.py[cod]
+.ipynb_checkpoints/
+data/
+!data/
+data/*
+!data/processed/
+data/processed/*
+!data/processed/manifest.json
+artifacts/
+*.npz
+*.parquet
+*.joblib
+*.pt
+*.zip
+*.log
+artifact_manifest.json
+model_b_checkpoint/
+epoch2/
+epoch3/
+model C/
+model D/
+model_c_input_repair_validation/
+*.exe
+*.lid-siQtpJZvRQNU.exe

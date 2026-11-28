@@ -1,0 +1,56 @@
+{
+  "calibration_best": {
+    "macro_f1": 0.6632886816848501,
+    "model_c_weight": 0.5,
+    "long_threshold": 0.275
+  },
+  "comparison_fixed_b": {
+    "accuracy": 0.8214648838413874,
+    "macro_f1": 0.6330903206215026,
+    "class_f1": [
+      0.8793941598597838,
+      0.6727693639881952,
+      0.34710743801652894
+    ],
+    "precision": [
+      0.8640836008682429,
+      0.7042696462927335,
+      0.4359861591695502
+    ],
+    "recall": [
+      0.895257076678607,
+      0.643966304678778,
+      0.28832951945080093
+    ],
+    "support": [
+      74258,
+      29559,
+      437
+    ]
+  },
+  "comparison_candidate": {
+    "accuracy": 0.8454831469296142,
+    "macro_f1": 0.6602662548857537,
+    "class_f1": [
+      0.8954138925434225,
+      0.7201674808094906,
+      0.3652173913043478
+    ],
+    "precision": [
+      0.8837749213011542,
+      0.7434890673967076,
+      0.4980237154150198
+    ],
+    "recall": [
+      0.9073635163888066,
+      0.6982644879732062,
+      0.28832951945080093
+    ],
+    "support": [
+      74258,
+      29559,
+      437
+    ]
+  },
+  "limitation": "Validation was already used to develop both models and Model B test was previously opened. This is a development comparison, not an independent final result."
+}

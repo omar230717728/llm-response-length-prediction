@@ -1,0 +1,64 @@
+{
+  "dataset": "lmsys/lmsys-chat-1m",
+  "dataset_revision": "200748d9d3cddcc9d782887541057aca0b18c5da",
+  "source_rows": 1000000,
+  "processed_examples": 1480803,
+  "seed": 42,
+  "target_tokenizer": "cl100k_base",
+  "classification_bins": {
+    "short": [
+      1,
+      256
+    ],
+    "medium": [
+      257,
+      768
+    ],
+    "long": [
+      769,
+      null
+    ]
+  },
+  "encoder_budget": 512,
+  "split_rule": "GroupShuffleSplit by deterministic pre-response group_id",
+  "split_counts": {
+    "train": 1059139,
+    "test": 213156,
+    "validation": 208508
+  },
+  "excluded_source_rows": {
+    "no_valid_user_assistant_pair": 1457
+  },
+  "class_counts": {
+    "0": 1071816,
+    "1": 402372,
+    "2": 6615
+  },
+  "model_counts": {
+    "vicuna-13b": 780608,
+    "koala-13b": 121137,
+    "alpaca-13b": 83532,
+    "vicuna-33b": 50326,
+    "llama-13b": 43785,
+    "chatglm-6b": 38925,
+    "llama-2-13b-chat": 37888,
+    "oasst-pythia-12b": 33789,
+    "dolly-v2-12b": 33673,
+    "fastchat-t5-3b": 31686,
+    "claude-1": 29670,
+    "vicuna-7b": 24070,
+    "wizardlm-13b": 22766,
+    "RWKV-4-Raven-14B": 21208,
+    "mpt-7b-chat": 21082,
+    "guanaco-33b": 19319,
+    "stablelm-tuned-alpha-7b": 15267,
+    "gpt-4": 13609,
+    "mpt-30b-chat": 12927,
+    "gpt-3.5-turbo": 10934,
+    "gpt4all-13b-snoozy": 10587,
+    "claude-instant-1": 8505,
+    "palm-2": 7962,
+    "llama-2-7b-chat": 4510,
+    "claude-2": 3038
+  }
+}
