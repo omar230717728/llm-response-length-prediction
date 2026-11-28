@@ -46,6 +46,8 @@ These plots show the final comparison and the class-level errors. They use the r
 
 ![Test comparison of B, C, and B+C](reports/model_c_evaluation/fixed_blend/test_model_comparison.png)
 
+![B+C validation and test results](reports/model_c_evaluation/fixed_blend/validation_vs_test.png)
+
 ![B+C precision, recall, and F1 by class](reports/model_c_evaluation/fixed_blend/test_class_metrics.png)
 
 ![B+C test confusion matrix](reports/model_c_evaluation/fixed_blend/test_confusion_matrix.png)
@@ -57,6 +59,8 @@ These learning plots contain multiple recorded epochs. Model B's original run di
 ![B recorded validation epochs](reports/model_b_evaluation/model_b_recorded_validation_epochs.png)
 
 ![C recorded training and validation loss](reports/model_c_evaluation/training_validation_loss.png)
+
+![B+C compared with B+D on validation](reports/model_d_evaluation/b_d_vs_b_c_validation.png)
 
 The detailed [model reports](reports/model_c_evaluation/fixed_blend/README.md) retain the other figures and full metrics for inspection.
 
