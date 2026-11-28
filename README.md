@@ -40,7 +40,25 @@ Long examples are rare. The largest counted response is 738,447 tokens; we did n
 
 B+C test long precision is **0.5394** and recall **0.3272**: 301 of 920 long cases were identified. It improved test accuracy over B by 2.26 percentage points and macro F1 by 2.48 points. The rare long class remains the main weakness. [Full machine-readable metrics](reports/model_c_evaluation/fixed_blend/metrics.json) include precision, recall, support, confusion matrices, average precision, ROC AUC, and log loss. C alone reached test macro F1 0.5735; its contribution is in the ensemble.
 
-The detailed [model reports](reports/model_c_evaluation/fixed_blend/README.md) retain the recorded figures and full metrics for inspection. The README emphasizes the numerical results.
+## Selected figures
+
+These plots show the final comparison and the class-level errors. They use the recorded validation and test predictions.
+
+![Test comparison of B, C, and B+C](reports/model_c_evaluation/fixed_blend/test_model_comparison.png)
+
+![B+C precision, recall, and F1 by class](reports/model_c_evaluation/fixed_blend/test_class_metrics.png)
+
+![B+C test confusion matrix](reports/model_c_evaluation/fixed_blend/test_confusion_matrix.png)
+
+![B+C precision–recall curves](reports/model_c_evaluation/fixed_blend/test_precision_recall.png)
+
+These learning plots contain multiple recorded epochs. Model B's original run did not log a training-loss curve; Model C's loss comparison uses fixed 10,000-row probes.
+
+![B recorded validation epochs](reports/model_b_evaluation/model_b_recorded_validation_epochs.png)
+
+![C recorded training and validation loss](reports/model_c_evaluation/training_validation_loss.png)
+
+The detailed [model reports](reports/model_c_evaluation/fixed_blend/README.md) retain the other figures and full metrics for inspection.
 
 ## Experiments and decisions
 
