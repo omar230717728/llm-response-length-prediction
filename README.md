@@ -14,6 +14,12 @@ We processed [LMSYS-Chat-1M](https://huggingface.co/datasets/lmsys/lmsys-chat-1m
 
 Long examples are rare. The largest counted response is 738,447 tokens; we did not quietly delete long outliers. **Macro F1** is the principal classification measure because accuracy alone can hide weak medium and long recognition. We also report class precision/recall/F1/support, balanced and weighted F1, confusion matrices, and available loss and token-error metrics.
 
+### What the 2026 literature tells us
+
+The [ICLR 2026 paper *Predicting LLM Output Length via Entropy-Guided Representations*](https://openreview.net/pdf/62f6d908276be0e9c92640f90b3d762ef1f873ea.pdf) describes stochastic one-to-many generation and uses the target model's prefill information and progressive predictions. [*Robust Length Prediction*](https://arxiv.org/abs/2604.07931) reports that even a fixed model and decoding setup can produce a distribution of lengths for one prompt, motivating repeated generations and distribution-aware targets. [*On the Fundamental Limits of Prefill-Based Decoding Length Prediction*](https://arxiv.org/abs/2610.40541) derives bounds for prefill-based methods under its assumptions and finds that model, data, and sampling changes can change benchmark difficulty. The [ICML 2026 paper *Beyond Prediction*](https://proceedings.mlr.press/v306/li26n.html) shows why length-driven scheduling can be fragile under workload shifts and motivates our separate batching analysis. These results explain why the task deserves careful evaluation; **none proves an F1 ceiling for our particular 25-model, three-class dataset**.
+
+[*Scout Before You Route*](https://arxiv.org/abs/2611.09028) predicts candidate-model length using a small frozen model's prefill representations. It motivated our frozen-representation probes, including Qwen3. Our selected B uses a frozen DistilBERT encoder and history features instead; we did not reproduce Scout's architecture, benchmarks, or routing savings.
+
 ## Models and training
 
 **A — teammates' model.** Its final code and results are pending. The [Model A area](model_a/README.md) reserves training, validation, testing, settings, predictions, and figures. We will add verified results when the team provides them.
@@ -54,11 +60,9 @@ These plots show the final comparison and the class-level errors. They use the r
 
 ![B+C precision–recall curves](reports/model_c_evaluation/fixed_blend/test_precision_recall.png)
 
-These learning plots contain multiple recorded epochs. Model B's original run did not log a training-loss curve; Model C's loss comparison uses fixed 10,000-row probes.
+This learning plot contains multiple recorded epochs. Model B's original run did not log a training-loss curve.
 
 ![B recorded validation epochs](reports/model_b_evaluation/model_b_recorded_validation_epochs.png)
-
-![C recorded training and validation loss](reports/model_c_evaluation/training_validation_loss.png)
 
 ![B+C compared with B+D on validation](reports/model_d_evaluation/b_d_vs_b_c_validation.png)
 
