@@ -40,51 +40,7 @@ Long examples are rare. The largest counted response is 738,447 tokens; we did n
 
 B+C test long precision is **0.5394** and recall **0.3272**: 301 of 920 long cases were identified. It improved test accuracy over B by 2.26 percentage points and macro F1 by 2.48 points. The rare long class remains the main weakness. [Full machine-readable metrics](reports/model_c_evaluation/fixed_blend/metrics.json) include precision, recall, support, confusion matrices, average precision, ROC AUC, and log loss. C alone reached test macro F1 0.5735; its contribution is in the ensemble.
 
-## Figures: final result
-
-![B, C, and B+C on the test split](reports/model_c_evaluation/fixed_blend/test_model_comparison.png)
-
-![B+C validation versus test metrics](reports/model_c_evaluation/fixed_blend/validation_vs_test.png)
-
-![B+C class precision, recall, and F1](reports/model_c_evaluation/fixed_blend/test_class_metrics.png)
-
-![B+C test confusion matrix](reports/model_c_evaluation/fixed_blend/test_confusion_matrix.png)
-
-![B+C class precision–recall curves](reports/model_c_evaluation/fixed_blend/test_precision_recall.png)
-
-## Figures: component training and comparisons
-
-These are **actual recorded** curves. B's original training did not log train/validation loss. C's batch log starts at epoch 3. Some D plots include C's first two epochs because D continues that checkpoint. We omit single-point plots; no missing loss values were invented or smoothed into a history.
-
-![B recorded validation epochs](reports/model_b_evaluation/model_b_recorded_validation_epochs.png)
-
-![B validation versus test class F1](reports/model_b_evaluation/class_f1_validation_vs_test.png)
-
-![B validation versus test overall metrics](reports/model_b_evaluation/overall_validation_vs_test.png)
-
-![B validation confusion matrix](reports/model_b_evaluation/validation_confusion_matrix.png)
-
-![C validation class F1 through epoch 3](reports/model_c_evaluation/validation_f1_epochs_1_to_3.png)
-
-![C measured training and validation loss](reports/model_c_evaluation/training_validation_loss.png)
-
-![C epoch 2 training curves](reports/model_c_evaluation/c_epoch2_training_curves.png)
-
-![C epoch 2 class F1](reports/model_c_evaluation/c_epoch2_class_f1_curves.png)
-
-![C epoch 3 training curves](reports/model_c_evaluation/c_epoch3_training_curves.png)
-
-![C epoch 3 class F1](reports/model_c_evaluation/c_epoch3_class_f1_curves.png)
-
-![C epoch 3 batch losses](reports/model_c_evaluation/c_epoch3_batch_loss_curves.png)
-
-![D training curves, including inherited C epochs](reports/model_d_evaluation/training_curves.png)
-
-![D class F1](reports/model_d_evaluation/class_f1_curves.png)
-
-![D recorded batch losses](reports/model_d_evaluation/batch_loss_curves.png)
-
-![B+D versus B+C validation](reports/model_d_evaluation/b_d_vs_b_c_validation.png)
+The detailed [model reports](reports/model_c_evaluation/fixed_blend/README.md) retain the recorded figures and full metrics for inspection. The README emphasizes the numerical results.
 
 ## Experiments and decisions
 
@@ -105,10 +61,6 @@ These are **actual recorded** curves. B's original training did not log train/va
 ## Offline batching study
 
 Using all 213,156 saved test predictions, separate queues for each target LLM, five queue seeds, and batch sizes 8/16/32, we simulated static output-slot allocation. At batch size 32, B+C ordering saved **18.98%** of allocated slots against FIFO; input-length ordering saved **8.52%**. This is an offline proxy, **not measured GPU throughput, cost, or latency**. The [simulation report](reports/model_c_evaluation/batching_simulation/README.md) contains assumptions and an explicitly separate 8,192-token-cap sensitivity analysis.
-
-![Static batching allocation comparison](reports/model_c_evaluation/batching_simulation/batching_simulation.png)
-
-![8,192-token-cap sensitivity analysis](reports/model_c_evaluation/batching_simulation/cap_8192/batching_simulation.png)
 
 ## Reproduce and obtain artifacts
 
