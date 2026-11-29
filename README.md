@@ -22,7 +22,16 @@ The [ICLR 2026 paper *Predicting LLM Output Length via Entropy-Guided Representa
 
 ## Models and training
 
-**A — teammates' model.** Its final code and results are pending. The [Model A area](model_a/README.md) reserves training, validation, testing, settings, predictions, and figures. We will add verified results when the team provides them.
+**A — teammates' model.** Its final code and results are pending. The [Model A area](models/model_a/README.md) reserves training, validation, testing, settings, predictions, and figures. The shared [Drive folder](https://drive.google.com/drive/folders/1qHozYEaw3RPskPGFOBoFsloBohBqtQMd) already contains files named `model_a_config.json`, `model_a_models.joblib`, and `model_a_predictions.parquet`; their contents and provenance have not yet been checked against a final team handoff. We will add verified methods, per-method metrics, and graphs here when the team provides them.
+
+### Model A results — reserved for the team
+
+| Method | Training setup | Validation metrics | Test metrics | Figures | Code and checkpoint |
+|---|---|---|---|---|---|
+| Teammates' selected method | Pending verification | Pending | Pending | Pending | Pending |
+| Other tried methods | Pending verification | Pending | Pending | Pending | Pending |
+
+The team should record *every completed method* with its feature set, model settings, split and selection rule, accuracy, macro F1, class precision/recall/F1/support, confusion matrix, and genuine training/validation curves. If it predicts token counts, also include MAE, RMSE, and R² with the token scale and any clipping stated. We will not infer those results from filenames alone.
 
 **B — frozen DistilBERT plus history.** A frozen `distilbert/distilbert-base-uncased` encoder produced 768-dimensional representations for the entire dataset, saved as **30 checked, resumable chunks**. Numeric prompt features, target-model identity, and eight features from *preceding* answers were added. A history LightGBM model (best iteration 369) and a neural head were trained. The head uses hidden widths 512/256, GELU, dropout, class-weighted cross-entropy plus an auxiliary log-token loss, AdamW learning rate `3e-4`, and batch size 2,048. Its best recorded validation macro F1 was **0.6244 at epoch 8** of 12. At inference B averages tree/head probabilities 50/50, chooses long at long probability ≥0.35, otherwise the higher short/medium probability. See [B report](reports/model_b_evaluation/README.md) and [code](src/model_b/).
 
@@ -48,21 +57,33 @@ B+C test long precision is **0.5394** and recall **0.3272**: 301 of 920 long cas
 
 ## Selected figures
 
-These plots show the final comparison and the class-level errors. They use the recorded validation and test predictions.
+These plots use recorded validation and test predictions. Each caption states what decision the graph supports.
+
+**B versus C versus the blend.** C alone is weaker by macro F1, but combining its probabilities with B improves the test macro F1 to 0.6759. The gain does not mean all long responses are caught.
 
 ![Test comparison of B, C, and B+C](reports/model_c_evaluation/fixed_blend/test_model_comparison.png)
 
+**Validation versus test.** The selected B+C rule performs similarly on both splits, with test macro F1 0.6759 versus validation 0.6618. These are different examples, so the higher test value is not a training improvement.
+
 ![B+C validation and test results](reports/model_c_evaluation/fixed_blend/validation_vs_test.png)
+
+**Per-class precision and recall.** Long precision (0.5394) exceeds long recall (0.3272); the model misses most genuinely long answers despite its stronger overall accuracy.
 
 ![B+C precision, recall, and F1 by class](reports/model_c_evaluation/fixed_blend/test_class_metrics.png)
 
+**Confusion matrix.** Of 920 long test answers, 301 are correctly called long and 510 are called medium. The matrix shows why class-specific scores matter more than accuracy alone.
+
 ![B+C test confusion matrix](reports/model_c_evaluation/fixed_blend/test_confusion_matrix.png)
+
+**Precision–recall curves.** These show how detecting each class changes as its score threshold varies; the long curve is weaker because long cases are rare and overlap with medium predictions. The deployed threshold was chosen on validation, not from these test curves.
 
 ![B+C precision–recall curves](reports/model_c_evaluation/fixed_blend/test_precision_recall.png)
 
-This learning plot contains multiple recorded epochs. Model B's original run did not log a training-loss curve.
+**Model B learning.** The neural head's best validation macro F1 occurs at epoch 8, while token MAE follows a different trajectory. The original run did not log a training-loss curve.
 
 ![B recorded validation epochs](reports/model_b_evaluation/model_b_recorded_validation_epochs.png)
+
+**B+D versus B+C.** Moderate class weighting helped D alone, but B+D did not consistently improve the blend. On full validation, B+C has slightly higher macro F1 (0.6618 versus 0.6602) and long F1 (0.3685 versus 0.3600).
 
 ![B+C compared with B+D on validation](reports/model_d_evaluation/b_d_vs_b_c_validation.png)
 
@@ -90,6 +111,8 @@ Using all 213,156 saved test predictions, separate queues for each target LLM, f
 
 ## Reproduce and obtain artifacts
 
+The [model map](models/README.md) groups A, B, C, and D with their training code, selected checkpoints, validation/test reports, and experiment status. We keep the original scripts under `src/` so the recorded Kaggle runs remain traceable. The root page gives the results; the model pages provide the file-level run order.
+
 The quickest exact result check restores saved validation/test prediction arrays at the paths in the [artifact guide](docs/reproduce.md), then runs from the repository root:
 
 ```bash
@@ -99,7 +122,7 @@ python src/model_c/report_fixed_blend.py
 
 The script checks IDs, labels, probability arithmetic, and the fixed prediction rule, then writes figures and metrics. It reproduced test accuracy `0.849701626977425` and macro F1 `0.6758529309665894` locally. Full retraining starts with [data preparation](src/data/prepare_data.py), then the 30 frozen-embedding chunks and [Model B programs](src/model_b/), followed by [Model C training](src/model_c/kaggle_finetune_distilbert.py). It requires the pinned source dataset and larger saved artifacts; Kaggle scripts retain their historical Input paths. `requirements-lock.txt` covers data preparation, `requirements-eval.txt` covers the verified report script, and a fresh full-training environment has not yet been verified.
 
-Data, chunks, checkpoints, and prediction arrays are excluded from Git. The [artifact guide](docs/reproduce.md) lists exactly what belongs in shared Drive storage, and [this script](scripts/artifact_manifest.py) generates sizes and SHA-256 hashes to verify the upload. The Drive URL will be added after the files are uploaded and checked.
+Data, chunks, checkpoints, and prediction arrays are excluded from Git. The [artifact guide](docs/reproduce.md) lists exactly what belongs in the [shared Drive folder](https://drive.google.com/drive/folders/1qHozYEaw3RPskPGFOBoFsloBohBqtQMd); its processed data and Model A filenames are already present, while the selected B/C checkpoint upload is still pending. [This script](scripts/artifact_manifest.py) generates sizes and SHA-256 hashes to verify uploads. The selected checkpoints would avoid retraining for a future prediction interface, but **direct inference on a new prompt is not yet a verified command**. The saved predictions already support exact metric reproduction after the listed files are restored.
 
 ## Limitations
 
