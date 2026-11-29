@@ -1,4 +1,4 @@
-# Model A — Classical Feature-Engineered Predictors (Vector-Free)
+# Model A — Classical Feature-Engineered Predictors
 
 Model A predicts LLM output length **without text vectors or neural embeddings** (no TF-IDF, no DistilBERT). Instead, it relies on 41 deterministic pre-response engineered features plus target `model_id` metadata, evaluated on the exact shared `lmsys/lmsys-chat-1m` split (`data/processed/manifest.json`) and `cl100k_base` length boundaries: **short (1–256)**, **medium (257–768)**, and **long (769+)**.
 
@@ -15,7 +15,7 @@ Starting from the 15 shared base features in `numeric_features.parquet` (droppin
 
 Adding these domain features immediately lifted linear models without changing the algorithm: Logistic Regression validation Macro F1 rose from **0.3995 $\rightarrow$ 0.4763**, and log-target Ridge MAE dropped from **116.87 $\rightarrow$ 106.89** tokens.
 
-## 2. Experimental Progression (Worst to Best on Validation)
+## 2. Experimental Progression 
 
 To test course methods systematically, we progressed from constant baselines to linear models, SVM, PCA dimensionality reduction, Bagging (Random Forest), AdaBoost, Gradient Boosted Trees (XGBoost / LightGBM), and calibrated blending with validation multiplier tuning.
 
