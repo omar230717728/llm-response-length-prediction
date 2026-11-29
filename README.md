@@ -28,7 +28,7 @@ Model A predicts LLM output length **without text vectors or neural embeddings**
 
 All feature transformations, scalers, PCA projections, early stopping, and post-hoc class multipliers were selected strictly on `train` and `validation` (`1,059,139` / `208,508` rows). The held-out `test` split (`213,156` rows) was evaluated after these configurations were fixed.
 
-### 1. Feature Engineering (Zero Leakage)
+### 1. Feature Engineering 
 
 Starting from the 15 shared base features in `numeric_features.parquet` (dropping the duplicate `previous_turn_count == turn_index` column), `models/model_a/features.py` extracts 26 additional pre-response features from `current_prompt` in memory-safe batches:
 
