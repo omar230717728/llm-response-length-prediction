@@ -38,7 +38,7 @@ The [ICLR 2026 paper *Predicting LLM Output Length via Entropy-Guided Representa
 |---|---|---:|---:|---:|---:|---:|
 | B | Validation | 0.8222 | 0.6379 | 0.8800 | 0.6740 | 0.3597 |
 | B | Test | 0.8272 | 0.6511 | 0.8843 | 0.6751 | 0.3938 |
-| C epoch 2, argmax | Validation | 0.8454 | 0.5695 | 0.8942 | 0.7276 | 0.0867 |
+| C, argmax | Validation | 0.8454 | 0.5695 | 0.8942 | 0.7276 | 0.0867 |
 | D, argmax | Validation | 0.8392 | 0.5837 | 0.8881 | 0.7283 | 0.1346 |
 | B+D, fixed rule | Validation | 0.8446 | 0.6602 | 0.8939 | 0.7267 | 0.3600 |
 | **B+C** | **Validation** | **0.8461** | **0.6618** | **0.8959** | **0.7210** | **0.3685** |
