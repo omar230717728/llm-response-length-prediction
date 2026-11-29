@@ -1,0 +1,65 @@
+{
+  "split": "test",
+  "n_rows": 213156,
+  "frozen_multipliers": [
+    1.0,
+    1.5306999683380127,
+    5.980999946594238
+  ],
+  "accuracy": 0.7962,
+  "macro_f1": 0.6025,
+  "per_class": {
+    "short": {
+      "precision": 0.8692,
+      "recall": 0.85,
+      "f1-score": 0.8595,
+      "support": 153266
+    },
+    "medium": {
+      "precision": 0.626,
+      "recall": 0.6647,
+      "f1-score": 0.6448,
+      "support": 58970
+    },
+    "long": {
+      "precision": 0.3602,
+      "recall": 0.262,
+      "f1-score": 0.3033,
+      "support": 920
+    }
+  },
+  "confusion_matrix_0_1_2": [
+    [
+      130270,
+      22877,
+      119
+    ],
+    [
+      19464,
+      39197,
+      309
+    ],
+    [
+      138,
+      541,
+      241
+    ]
+  ],
+  "regression_unclipped_target": {
+    "mae": 91.66,
+    "rmse": 2224.09,
+    "r2": 0.1592,
+    "median_ae": 52.56,
+    "clipping": "Raw ground-truth token counts (up to 738,447) are never clipped; predicted token counts are lower-bounded at 1.0."
+  },
+  "regression_diagnostic_le_2048": {
+    "n_rows": 213028,
+    "mae": 77.98,
+    "rmse": 116.29,
+    "r2": 0.4382
+  },
+  "latency_ms_per_example": {
+    "clf": 0.0303,
+    "reg": 0.0167
+  }
+}

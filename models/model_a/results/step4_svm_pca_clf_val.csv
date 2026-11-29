@@ -1,0 +1,8 @@
+run,macro_f1,accuracy,short_rec,medium_rec,long_rec,long_prec,long_f1,fit_sec
+A1plus_LinearSVC_cwNone,0.4341,0.7632,0.9376,0.3355,0.0023,0.6667,0.0047,66.8
+A1plus_LinearSVC_cwbalanced,0.4897,0.7476,0.8315,0.5432,0.2769,0.0412,0.0718,107.0
+PCA95_LogReg_cwNone,0.3996,0.7338,0.9292,0.2526,0.007,0.4286,0.0138,4.6
+PCA95_LogReg_cwbalanced,0.3948,0.5903,0.6653,0.4005,0.6717,0.0169,0.0331,3.3
+PCA95_LinearSVC_cwNone,0.39,0.7344,0.9405,0.2263,0.0035,0.5,0.007,8.2
+PCA95_LinearSVC_cwbalanced,0.4372,0.7042,0.8309,0.3913,0.2839,0.0299,0.0541,9.7
+PCA95_LGBM_unweighted_it1500,0.4935,0.777,0.9214,0.424,0.0584,0.4808,0.1042,65.8

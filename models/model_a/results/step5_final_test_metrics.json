@@ -1,0 +1,15 @@
+{
+  "classification": {
+    "accuracy": 0.7962,
+    "macro_f1": 0.6025,
+    "macro_precision": 0.6185,
+    "macro_recall": 0.5922,
+    "ms_per_example": 0.7628
+  },
+  "regression": {
+    "mae": 91.66,
+    "rmse": 2224.09,
+    "median_ae": 52.56,
+    "ms_per_example": 0.4415
+  }
+}

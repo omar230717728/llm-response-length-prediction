@@ -1,0 +1,2 @@
+run,mae,rmse,fit_sec
+PCA95_Ridge_log1p_a10,159.75,17135.32,0.1

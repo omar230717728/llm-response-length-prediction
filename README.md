@@ -22,16 +22,18 @@ The [ICLR 2026 paper *Predicting LLM Output Length via Entropy-Guided Representa
 
 ## Models and training
 
-**A — teammates' model.** Its final code and results are pending. The [Model A area](models/model_a/README.md) reserves training, validation, testing, settings, predictions, and figures. The shared [Drive folder](https://drive.google.com/drive/folders/1qHozYEaw3RPskPGFOBoFsloBohBqtQMd) already contains files named `model_a_config.json`, `model_a_models.joblib`, and `model_a_predictions.parquet`; their contents and provenance have not yet been checked against a final team handoff. We will add verified methods, per-method metrics, and graphs here when the team provides them.
+**A — engineered features and boosted trees.** The teammates used 15 shared numeric features, 26 additional prompt features, and target-model identity, with no text embeddings. They compared majority and median baselines, logistic and Ridge regression, linear SVM, PCA, Random Forest, AdaBoost, XGBoost, and LightGBM. The selected classifier blends LightGBM and XGBoost probabilities equally, then applies class multipliers `[1, 1.5307, 5.981]` selected on validation. A separate four-model regression blend predicts token counts. [Methods, settings, individual results, figures, and runnable code](models/model_a/README.md) are together under `models/model_a/`; native booster checkpoint files still need to be supplied by the team.
 
-### Model A results — reserved for the team
+| Model A result | Validation | Test |
+|---|---:|---:|
+| Classification accuracy | 0.7932 | 0.7962 |
+| Classification macro F1 | 0.5981 | 0.6025 |
+| Long-class F1 | 0.2902 | 0.3033 |
+| Token-count MAE | 83.02 | 91.66 |
+| Token-count RMSE | 501.10 | 2224.09 |
+| Token-count R² | 0.3203 | 0.1592 |
 
-| Method | Training setup | Validation metrics | Test metrics | Figures | Code and checkpoint |
-|---|---|---|---|---|---|
-| Teammates' selected method | Pending verification | Pending | Pending | Pending | Pending |
-| Other tried methods | Pending verification | Pending | Pending | Pending | Pending |
-
-The team should record *every completed method* with its feature set, model settings, split and selection rule, accuracy, macro F1, class precision/recall/F1/support, confusion matrix, and genuine training/validation curves. If it predicts token counts, also include MAE, RMSE, and R² with the token scale and any clipping stated. We will not infer those results from filenames alone.
+The test regression error is dominated by an extreme tail: the teammate report gives MAE 77.98 and RMSE 116.29 on the 213,028 test rows whose actual length is at most 2,048 tokens. Those restricted-row values are diagnostics, not the full-test result. The saved classification confusion matrices were checked against the reported accuracy and macro F1.
 
 **B — frozen DistilBERT plus history.** A frozen `distilbert/distilbert-base-uncased` encoder produced 768-dimensional representations for the entire dataset, saved as **30 checked, resumable chunks**. Numeric prompt features, target-model identity, and eight features from *preceding* answers were added. A history LightGBM model (best iteration 369) and a neural head were trained. The head uses hidden widths 512/256, GELU, dropout, class-weighted cross-entropy plus an auxiliary log-token loss, AdamW learning rate `3e-4`, and batch size 2,048. Its best recorded validation macro F1 was **0.6244 at epoch 8** of 12. At inference B averages tree/head probabilities 50/50, chooses long at long probability ≥0.35, otherwise the higher short/medium probability. See [B report](reports/model_b_evaluation/README.md) and [code](src/model_b/).
 
@@ -45,6 +47,8 @@ The team should record *every completed method* with its feature set, model sett
 
 | Model / rule | Split | Accuracy | Macro F1 | Short F1 | Medium F1 | Long F1 |
 |---|---|---:|---:|---:|---:|---:|
+| A | Validation | 0.7932 | 0.5981 | 0.8559 | 0.6484 | 0.2902 |
+| A | Test | 0.7962 | 0.6025 | 0.8595 | 0.6448 | 0.3033 |
 | B | Validation | 0.8222 | 0.6379 | 0.8800 | 0.6740 | 0.3597 |
 | B | Test | 0.8272 | 0.6511 | 0.8843 | 0.6751 | 0.3938 |
 | C, argmax | Validation | 0.8454 | 0.5695 | 0.8942 | 0.7276 | 0.0867 |
@@ -58,6 +62,22 @@ B+C test long precision is **0.5394** and recall **0.3272**: 301 of 920 long cas
 ## Selected figures
 
 These plots use recorded validation and test predictions. Each caption states what decision the graph supports.
+
+**Model A method progression.** Boosted trees improved validation macro F1 over the linear, bagging, and AdaBoost approaches; the selected probability blend and class adjustment reached 0.5981. The plotted values are validation results, not training curves.
+
+![Model A classification method progression](models/model_a/figures/progression_classification_val.png)
+
+**Model A imbalance tradeoff.** Weighting rare examples raised long recall in several methods but did not consistently raise macro F1. The final class multipliers were chosen using validation results.
+
+![Model A imbalance strategy comparison](models/model_a/figures/imbalance_strategy_tradeoff.png)
+
+**Model A versus the later models.** On the same test split, Model A reached macro F1 0.6025, while the selected B+C rule reached 0.6759. This compares saved outcomes, not training time or deployment cost.
+
+![Test comparison including Model A](models/model_a/figures/model_a_vs_bcd_test_comparison.png)
+
+**Model A token error.** The full test set contains a small extreme tail that makes RMSE much larger than MAE. The diagnostic figure separates that tail from the common response lengths; the full-test numbers remain the primary reported result.
+
+![Model A regression diagnostics on test](models/model_a/figures/regression_diagnostics_test.png)
 
 **B versus C versus the blend.** C alone is weaker by macro F1, but combining its probabilities with B improves the test macro F1 to 0.6759. The gain does not mean all long responses are caught.
 
@@ -117,7 +137,7 @@ Using all 213,156 saved test predictions, separate queues for each target LLM, f
 
 The [model map](models/README.md) groups A, B, C, and D with their training code, selected checkpoints, validation/test reports, and experiment status. We keep the original scripts under `src/` so the recorded Kaggle runs remain traceable. The root page gives the results; the model pages provide the file-level run order.
 
-The quickest exact result check restores saved validation/test prediction arrays at the paths in the [artifact guide](docs/reproduce.md), then runs from the repository root:
+The quickest exact B+C result check restores saved validation/test prediction arrays at the paths in the [artifact guide](docs/reproduce.md), then runs from the repository root:
 
 ```bash
 python -m pip install -r requirements-eval.txt
@@ -126,7 +146,7 @@ python src/model_c/report_fixed_blend.py
 
 The script checks IDs, labels, probability arithmetic, and the fixed prediction rule, then writes figures and metrics. It reproduced test accuracy `0.849701626977425` and macro F1 `0.6758529309665894` locally. Full retraining starts with [data preparation](src/data/prepare_data.py), then the 30 frozen-embedding chunks and [Model B programs](src/model_b/), followed by [Model C training](src/model_c/kaggle_finetune_distilbert.py). It requires the pinned source dataset and larger saved artifacts; Kaggle scripts retain their historical Input paths. `requirements-lock.txt` covers data preparation, `requirements-eval.txt` covers the verified report script, and a fresh full-training environment has not yet been verified.
 
-Data, chunks, checkpoints, and prediction arrays are excluded from Git. The [artifact guide](docs/reproduce.md) lists exactly what belongs in the [shared Drive folder](https://drive.google.com/drive/folders/1qHozYEaw3RPskPGFOBoFsloBohBqtQMd); its processed data and Model A filenames are already present, while the selected B/C checkpoint upload is still pending. [This script](scripts/artifact_manifest.py) generates sizes and SHA-256 hashes to verify uploads. The selected checkpoints would avoid retraining for a future prediction interface, but **direct inference on a new prompt is not yet a verified command**. The saved predictions already support exact metric reproduction after the listed files are restored.
+Data, chunks, checkpoints, and prediction arrays are excluded from Git. The [artifact guide](docs/reproduce.md) gives the expected local locations and restoration steps; empty artifact directories mark files to add later. The [shared Drive folder](https://drive.google.com/drive/folders/1qHozYEaw3RPskPGFOBoFsloBohBqtQMd) holds some large files, but its contents should be checked before relying on it. [This script](scripts/artifact_manifest.py) generates sizes and SHA-256 hashes. **Direct inference on a new prompt is not yet a verified command.** Saved predictions support metric reproduction after restoration.
 
 ## Limitations
 

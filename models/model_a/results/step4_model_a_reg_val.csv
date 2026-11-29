@@ -1,0 +1,11 @@
+run,mae,rmse,fit_sec
+A5_Blend_All4_L1_log1p,83.02,501.1,0.0
+A4_LGBM_Reg_L1_it1500,83.2,480.55,397.9
+A5_Blend_LGB_XGB_L1,83.41,525.51,0.0
+A4_XGB_Reg_L1_it1199,84.72,585.84,438.5
+A5_Blend_LGB_XGB_log1p,85.83,530.54,0.0
+A4_XGB_Reg_log1p_it1198,86.63,555.54,369.1
+A4_LGBM_Reg_log1p_it1500,86.68,574.84,304.7
+A4_RandomForest_log1p,97.37,602.15,626.9
+A1plus_Ridge_log1p_a10,106.89,607.69,0.8
+A4_AdaBoost_log1p_250k,133.3,412.27,136.9

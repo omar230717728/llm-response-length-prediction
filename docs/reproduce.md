@@ -1,5 +1,11 @@
 # Reproduction and large artifacts
 
+## Model A
+
+Model A code, configuration, reported metrics, and figures are in [`models/model_a/`](../models/model_a/README.md). From the repository root, restore the processed data files listed below, install the Model A dependencies named in its README, and run `python models/model_a/train.py`, then `python models/model_a/validate.py`, then `python models/model_a/test.py`. The saved native LightGBM/XGBoost boosters belong in the empty `artifacts/model_a/` directory. They are not currently included in Git, and the similarly named Drive files have not been verified as these exact boosters. The recorded test summary can be inspected without them at [`models/model_a/results/model_a_verified_summary.json`](../models/model_a/results/model_a_verified_summary.json). Full retraining has not been rerun in this merged checkout.
+
+## Models B, C, and D
+
 Run commands from the repository root. For the quick B+C evaluation, install `python -m pip install -r requirements-eval.txt`, then run `python src/model_c/report_fixed_blend.py`. The script's assertions check sample-ID uniqueness, probability sums, the fixed blend rule, and validation/test separation. Expected test accuracy is 0.849701626977425 and macro F1 is 0.6758529309665894 (rounding may differ slightly by library version).
 
 Restore these files at the **exact relative paths** before running it:
@@ -11,7 +17,7 @@ Restore these files at the **exact relative paths** before running it:
 | `model_b_checkpoint/resumed_20261125/model_b_history/validation_predictions.npz` | Model B tree validation probabilities |
 | `model_b_checkpoint/resumed_20261125/model_b_neural_history/validation_predictions.npz` | Model B neural validation probabilities |
 
-The shared [machine_learning dataset Drive folder](https://drive.google.com/drive/folders/1qHozYEaw3RPskPGFOBoFsloBohBqtQMd) currently contains `examples.parquet`, `numeric_features.parquet`, `splits.csv`, `manifest.json`, and Model A filenames. Their existence was checked in Drive; Model A contents have not been validated. A `project_models_and_predictions` subfolder exists but is currently empty. **The B/C model files below have not been uploaded.** Verify access with the professor after uploads rather than assuming the folder link makes every file downloadable.
+The shared [machine_learning dataset Drive folder](https://drive.google.com/drive/folders/1qHozYEaw3RPskPGFOBoFsloBohBqtQMd) contains processed data and some model files. Check the exact filenames and hashes before relying on it; the Model A booster files have not been verified. This repository includes empty artifact directories for files to add before the school submission. The project itself is not packaged here.
 
 | Upload into `project_models_and_predictions/` | Local source | Why |
 |---|---|---|

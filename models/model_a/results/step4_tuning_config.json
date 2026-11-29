@@ -1,0 +1,17 @@
+{
+  "best_multipliers_lgb": [
+    1.0,
+    1.4525,
+    6.167
+  ],
+  "best_multipliers_xgb": [
+    1.0,
+    1.5271,
+    6.1794
+  ],
+  "best_multipliers_blend": [
+    1.0,
+    1.5307,
+    5.981
+  ]
+}
