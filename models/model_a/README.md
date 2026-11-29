@@ -160,3 +160,4 @@ python models/model_a/experiments_course_methods.py
 
 # 5. Verify metrics via src/shared/evaluate.py and generate A vs B/C/B+C comparison plots
 python models/model_a/make_comparison_figures.py
+```
