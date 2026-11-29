@@ -1,0 +1,112 @@
+{
+  "validation": {
+    "n_rows": 208508,
+    "accuracy": 0.7932,
+    "macro_f1": 0.5981,
+    "per_class": {
+      "short": {
+        "precision": 0.8663,
+        "recall": 0.8457,
+        "f1-score": 0.8559,
+        "support": 148605
+      },
+      "medium": {
+        "precision": 0.6291,
+        "recall": 0.6688,
+        "f1-score": 0.6484,
+        "support": 59047
+      },
+      "long": {
+        "precision": 0.3313,
+        "recall": 0.2582,
+        "f1-score": 0.2902,
+        "support": 856
+      }
+    },
+    "confusion_matrix_0_1_2": [
+      [
+        125672,
+        22791,
+        142
+      ],
+      [
+        19252,
+        39491,
+        304
+      ],
+      [
+        145,
+        490,
+        221
+      ]
+    ],
+    "regression_unclipped_target": {
+      "mae": 83.02,
+      "rmse": 501.1,
+      "r2": 0.3203,
+      "median_ae": 53.66,
+      "prediction_clipping": "lower bound 1.0, no upper clip; ground truth unclipped"
+    },
+    "regression_diagnostic_le_2048": {
+      "n_rows": 208424,
+      "mae": 79.33,
+      "rmse": 117.53,
+      "r2": 0.4347
+    }
+  },
+  "test": {
+    "n_rows": 213156,
+    "accuracy": 0.7962,
+    "macro_f1": 0.6025,
+    "per_class": {
+      "short": {
+        "precision": 0.8692,
+        "recall": 0.85,
+        "f1-score": 0.8595,
+        "support": 153266
+      },
+      "medium": {
+        "precision": 0.626,
+        "recall": 0.6647,
+        "f1-score": 0.6448,
+        "support": 58970
+      },
+      "long": {
+        "precision": 0.3602,
+        "recall": 0.262,
+        "f1-score": 0.3033,
+        "support": 920
+      }
+    },
+    "confusion_matrix_0_1_2": [
+      [
+        130270,
+        22877,
+        119
+      ],
+      [
+        19464,
+        39197,
+        309
+      ],
+      [
+        138,
+        541,
+        241
+      ]
+    ],
+    "regression_unclipped_target": {
+      "mae": 91.66,
+      "rmse": 2224.09,
+      "r2": 0.1592,
+      "median_ae": 52.56,
+      "prediction_clipping": "lower bound 1.0, no upper clip; ground truth unclipped"
+    },
+    "regression_diagnostic_le_2048": {
+      "n_rows": 213028,
+      "mae": 77.98,
+      "rmse": 116.29,
+      "r2": 0.4382
+    }
+  }
+}

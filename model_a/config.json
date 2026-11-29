@@ -1,0 +1,58 @@
+{
+  "seed": 42,
+  "data_dir": "data/processed",
+  "artifacts_dir": "artifacts/model_a",
+  "results_dir": "model_a/results",
+  "figures_dir": "model_a/figures",
+  "target_tokenizer": "cl100k_base",
+  "class_labels": {
+    "0": "short (1-256)",
+    "1": "medium (257-768)",
+    "2": "long (769+)"
+  },
+  "regression_clipping_convention": {
+    "targets_clipped": false,
+    "predictions_lower_bound": 1.0,
+    "predictions_upper_bound": null,
+    "note": "Raw ground-truth token counts (up to 738,447) are never clipped; predicted token counts are lower-bounded at 1.0."
+  },
+  "selected_classification": {
+    "name": "A5_Blend_LGB_XGB_tuned",
+    "members": ["lgb_clf_unw", "xgb_clf_unw"],
+    "weights": [0.5, 0.5],
+    "class_multipliers": [1.0, 1.5307, 5.981],
+    "selection_split": "validation",
+    "selection_metric": "macro_f1"
+  },
+  "selected_regression": {
+    "name": "A5_Blend_All4_L1_log1p",
+    "members": ["lgb_reg_l1", "xgb_reg_l1", "lgb_reg_log", "xgb_reg_log"],
+    "weights": [0.35, 0.35, 0.15, 0.15],
+    "selection_split": "validation",
+    "selection_metric": "mae"
+  },
+  "lightgbm_params": {
+    "n_estimators": 1500,
+    "learning_rate": 0.05,
+    "num_leaves": 63,
+    "min_child_samples": 50,
+    "subsample": 0.8,
+    "subsample_freq": 1,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 1.0,
+    "reg_lambda": 5.0,
+    "early_stopping_rounds": 50
+  },
+  "xgboost_params": {
+    "n_estimators": 1200,
+    "learning_rate": 0.05,
+    "max_depth": 7,
+    "min_child_weight": 50,
+    "subsample": 0.8,
+    "colsample_bytree": 0.8,
+    "reg_alpha": 1.0,
+    "reg_lambda": 5.0,
+    "early_stopping_rounds": 50,
+    "tree_method": "hist"
+  }
+}

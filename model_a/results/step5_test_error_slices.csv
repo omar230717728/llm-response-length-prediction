@@ -1,0 +1,7 @@
+slice,n,macro_f1,accuracy,mae,rmse
+First turn (turn=0),112168,0.5583,0.7826,82.68,117.28
+Later turns (turn>0),100988,0.6542,0.8113,101.63,3228.85
+Not truncated,161571,0.5605,0.8057,75.64,109.04
+Truncated (>512 tok),51585,0.6472,0.7663,141.82,4516.93
+Non-code prompt,186652,0.6107,0.8091,90.49,2372.92
+Code-related prompt,26504,0.5144,0.705,99.87,357.96

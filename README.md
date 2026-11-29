@@ -22,7 +22,7 @@ The [ICLR 2026 paper *Predicting LLM Output Length via Entropy-Guided Representa
 
 ## Models and training
 
-**A — teammates' model.** Its final code and results are pending. The [Model A area](model_a/README.md) reserves training, validation, testing, settings, predictions, and figures. We will add verified results when the team provides them.
+**A — vector-free feature-engineered ensemble.** Uses 41 deterministic pre-response features (explicit length constraints, task-intent cues, structural ratios) plus target `model_id`, with zero text vectors or embeddings. After comparing baselines, Logistic Regression, Linear SVM, PCA (rejected), Random Forest, and AdaBoost on validation, the selected system blends unweighted LightGBM and XGBoost probabilities (50/50) with validation-tuned class multipliers `[1.0, 1.5307, 5.981]`, plus a 4-model L1/`log1p` regression blend. See [Model A report and code](model_a/README.md).
 
 **B — frozen DistilBERT plus history.** A frozen `distilbert/distilbert-base-uncased` encoder produced 768-dimensional representations for the entire dataset, saved as **30 checked, resumable chunks**. Numeric prompt features, target-model identity, and eight features from *preceding* answers were added. A history LightGBM model (best iteration 369) and a neural head were trained. The head uses hidden widths 512/256, GELU, dropout, class-weighted cross-entropy plus an auxiliary log-token loss, AdamW learning rate `3e-4`, and batch size 2,048. Its best recorded validation macro F1 was **0.6244 at epoch 8** of 12. At inference B averages tree/head probabilities 50/50, chooses long at long probability ≥0.35, otherwise the higher short/medium probability. See [B report](reports/model_b_evaluation/README.md) and [code](src/model_b/).
 
@@ -36,6 +36,8 @@ The [ICLR 2026 paper *Predicting LLM Output Length via Entropy-Guided Representa
 
 | Model / rule | Split | Accuracy | Macro F1 | Short F1 | Medium F1 | Long F1 |
 |---|---|---:|---:|---:|---:|---:|
+| A (features only, LGB+XGB) | Validation | 0.7932 | 0.5981 | 0.8559 | 0.6484 | 0.2902 |
+| A (features only, LGB+XGB) | Test | 0.7962 | 0.6025 | 0.8595 | 0.6448 | 0.3033 |
 | B | Validation | 0.8222 | 0.6379 | 0.8800 | 0.6740 | 0.3597 |
 | B | Test | 0.8272 | 0.6511 | 0.8843 | 0.6751 | 0.3938 |
 | C epoch 2, argmax | Validation | 0.8454 | 0.5695 | 0.8942 | 0.7276 | 0.0867 |
