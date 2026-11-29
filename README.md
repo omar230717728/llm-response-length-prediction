@@ -109,6 +109,10 @@ The detailed [model reports](reports/model_c_evaluation/fixed_blend/README.md) r
 
 Using all 213,156 saved test predictions, separate queues for each target LLM, five queue seeds, and batch sizes 8/16/32, we simulated static output-slot allocation. At batch size 32, B+C ordering saved **18.98%** of allocated slots against FIFO; input-length ordering saved **8.52%**. This is an offline proxy, **not measured GPU throughput, cost, or latency**. The [simulation report](reports/model_c_evaluation/batching_simulation/README.md) contains assumptions and an explicitly separate 8,192-token-cap sensitivity analysis.
 
+**Batching figure.** The left panel compares allocated output-slot savings against FIFO; B+C saves more slots than ordering by input length. The right panel shows how much slot allocation is wasted at different batch sizes. These estimates do not include prediction overhead, queue waiting time, or continuous batching.
+
+![Offline batching simulation across five queue seeds](reports/model_c_evaluation/batching_simulation/batching_simulation.png)
+
 ## Reproduce and obtain artifacts
 
 The [model map](models/README.md) groups A, B, C, and D with their training code, selected checkpoints, validation/test reports, and experiment status. We keep the original scripts under `src/` so the recorded Kaggle runs remain traceable. The root page gives the results; the model pages provide the file-level run order.
